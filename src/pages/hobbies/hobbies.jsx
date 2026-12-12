@@ -1,3 +1,4 @@
+import Tarot from "./tarot/tarot";
 ﻿import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { FaInstagram } from "react-icons/fa";
@@ -5,6 +6,7 @@ import { FaInstagram } from "react-icons/fa";
 const profile = "https://www.instagram.com/dolunaydagci/";
 
 export default function Hobbies() {
+  const [tarot,setTarot] = useState(false);
   const reduced = useReducedMotion();
   const [photos, setPhotos] = useState([]);
   const [index, setIndex] = useState(0);
@@ -21,14 +23,25 @@ export default function Hobbies() {
   }, []);
 
   useEffect(() => {
-    if (paused || photos.length < 2) return;
+    if (tarot || paused || photos.length < 2) return;
     const timer = setInterval(() => setIndex(i => (i + 1) % photos.length), 5000);
     return () => clearInterval(timer);
-  }, [paused, photos.length]);
+  }, [tarot, paused, photos.length]);
 
   return (
-    <main className="bg-gradient-to-b from-slate-950 via-indigo-950 to-black px-5 py-14">
+    <main className="bg-gradient-to-b from-slate-950 via-indigo-950 to-black px-5 py-8 overflow-hidden">
       <p className="text-xs uppercase tracking-[0.35em] text-indigo-200">Hobbies</p>
+      <nav className="hobby-nav" aria-label="Hobbies">
+        <button aria-pressed={!tarot} onClick={()=>setTarot(false)}>Travelling</button>
+        <button aria-pressed={tarot} onClick={()=>setTarot(true)}>Tarot →</button>
+      </nav>
+      <motion.div key={String(tarot)} style={{touchAction:"pan-y"}}
+        initial={reduced ? false : { x: tarot ? "100%" : "-100%" }}
+        animate={{ x:0 }} transition={{duration:.35}}
+        onPanEnd={(_, {offset})=>{
+          if (Math.abs(offset.x)>48 && Math.abs(offset.x)>Math.abs(offset.y)) setTarot(!tarot);
+        }}>
+      {tarot ? <Tarot /> : <>
       <h1 className="my-5 text-5xl">Travelling</h1>
       <a href={profile} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 hover:underline">
         <FaInstagram /> @dolunaydagci
@@ -59,6 +72,8 @@ export default function Hobbies() {
           </div>
         )}
       </motion.section>
+      </>}
+      </motion.div>
     </main>
   );
 }
