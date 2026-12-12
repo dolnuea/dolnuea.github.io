@@ -24,9 +24,9 @@ export default function Header() {
         <Link to="/resume" className="hover:underline">
           Resume
         </Link>
-        <a href="#hobbies" className="hover:underline">
+        <Link to="/hobbies" className="hover:underline">
           Hobbies
-        </a>
+        </Link>
       </nav>
 
       <Drawer 
@@ -44,8 +44,8 @@ export default function Header() {
           <ListItem button component={Link} to="/resume" onClick={() => setOpen(false)}>
             <ListItemText className="drawerfont" primary="Resume" />
           </ListItem>
-          <ListItem button component="a" href="#hobbies" onClick={() => setOpen(false)}>
-            <ListItemText className="drawerfont" primary="Free Time" />
+          <ListItem button component={Link} to="/hobbies" onClick={() => setOpen(false)}>
+            <ListItemText className="drawerfont" primary="Hobbies" />
           </ListItem>
         </List>
       </Drawer>

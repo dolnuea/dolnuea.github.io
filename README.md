@@ -10,9 +10,12 @@ to run npx vite --port=4000
     vite
   build
     vite build
+    npm run build 
   lint
     eslint src --ext js,jsx --report-unused-disable-directives --max-warnings 0
   preview
     vite preview
   deploy
     npm run build && gh-pages -d dist
+    npm run deploy    
+  

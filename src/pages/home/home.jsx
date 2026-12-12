@@ -23,7 +23,7 @@ export default function Home() {
           </motion.h2>
           <p className="aboutme mb-6 text-gray-200">
             A whimsical tech gal who enjoys coding, artificial intelligence and
-            pseudo-science.
+            esotericism.
           </p>
           <motion.button
             whileHover={{

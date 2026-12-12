@@ -5,6 +5,8 @@
   "type": "module",
   "homepage": "https://dolnuea.github.io",
   "scripts": {
+    "instagram": "node instagram.mjs",
+    "prebuild": "node instagram.mjs",
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint src --ext js,jsx --report-unused-disable-directives --max-warnings 0",

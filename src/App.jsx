@@ -1,11 +1,12 @@
 import { useState, useEffect } from "react";
 import "./App.css";
+import Hobbies from "./pages/hobbies/hobbies";
 import Home from "./pages/home/home";
 import Resume from "./pages/resume/resume";
 import Header from "./components/header";
 import Footer from "./components/footer";
 import { motion, AnimatePresence } from "motion/react";
-import MagicCircle from "./assets/magic_circle.gif";
+// import MagicCircle from "./assets/magic_circle.gif";
 import LandingGif from "./assets/landing_page.gif";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 
@@ -47,7 +48,7 @@ function App() {
 
   return (
     <Router>
-      <AnimatePresence>
+      {/* <AnimatePresence>
         {showSplash && (
           <motion.div
             className="splash-screen"
@@ -58,7 +59,7 @@ function App() {
             <img src={MagicCircle} alt="Summoning" className="splash-gif" />
           </motion.div>
         )}
-      </AnimatePresence>
+      </AnimatePresence> */}
 
       <AnimatePresence>
         {showLandingPage && (
@@ -82,6 +83,7 @@ function App() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="*" element={<Home />} />{" "}
+            <Route path="/hobbies" element={<Hobbies />} />
             <Route path="/resume" element={<Resume />} />
           </Routes>
           <Footer />
