@@ -130,3 +130,22 @@ button:focus-visible {
     background-color: #f9f9f9;
   }
 }
+
+/* https://custom-cursor.com/en/collection/vsco-girl/vsco-purple-witch-hat-and-broom */
+@media (any-pointer: fine) {
+  html, body {
+    cursor: url("./assets/vsco-purple-witch-hat-and-broom-cursor.png"), default;
+  }
+
+  :is(a[href], button, [role="button"], summary, label[for], select):not(:disabled):not([aria-disabled="true"]) {
+    cursor: url("./assets/vsco-purple-witch-hat-and-broom-pointer.png"), pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  :is(input, textarea, [contenteditable="true"]) {
+    cursor: text;
+  }
+}

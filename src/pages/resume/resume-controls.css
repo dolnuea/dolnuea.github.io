@@ -1,0 +1,18 @@
+.resume-controls button {
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  color: white;
+  background: transparent;
+}
+
+.resume-controls button svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+.resume-controls button:hover:not(:disabled) {
+  background: rgba(129, 140, 248, 0.2);
+}
