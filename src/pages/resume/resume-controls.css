@@ -16,3 +16,35 @@
 .resume-controls button:hover:not(:disabled) {
   background: rgba(129, 140, 248, 0.2);
 }
+
+.resume-controls button.zoom-reset {
+  flex-basis: 56px;
+  font: 14px system-ui;
+}
+
+main[data-expanded="true"] {
+  position: fixed;
+  inset: 0;
+  z-index: 1700;
+  width: 100%;
+  height: 100dvh;
+  min-height: 0;
+  background-color: #020617;
+}
+
+main[data-expanded="true"] > div {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-width: none;
+}
+
+main[data-expanded="true"] [aria-label="Resume document"] {
+  flex: 1;
+  min-height: 0;
+  max-height: none;
+}
+
+body:has(main[data-expanded="true"]) {
+  overflow: hidden;
+}
